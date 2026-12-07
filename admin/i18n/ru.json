@@ -1,0 +1,17 @@
+{
+    "Auto discovery help": "Выкл.: только известные устройства и устройства, добавленные по IP. Поиск на вкладке «Config manager» («Устройства» в старых версиях Admin) по-прежнему работает.",
+    "Bundle delay help": "Изменения одного устройства в течение этого времени отправляются одной командой. 0 = никогда не объединять.",
+    "Commands": "Commands",
+    "Connection": "Connection",
+    "Delay to bundle commands per device": "Задержка для объединения команд на устройство",
+    "Devices": "Devices",
+    "Discovery": "Discovery",
+    "Enable exponential backoff": "Включить экспоненциальную задержку",
+    "Exponential backoff help": "После каждой неудачной попытки переподключения ждать немного дольше.",
+    "Max retry attempts": "Максимальное количество попыток",
+    "Max retry attempts help": "Число попыток подключения при сбое. Затем одна попытка в час. 0 = повторять без ограничений.",
+    "Polling interval": "Polling interval",
+    "Polling interval help": "Как часто опрашиваются устройства без WebSocket. Устройства с WebSocket получают пинг с тем же интервалом и без ответа считаются офлайн. Это также пауза перед новой попыткой подключения.",
+    "Search devices automatically via Bonjour/mDNS": "Search devices automatically via Bonjour/mDNS",
+    "Settings": "Settings"
+}

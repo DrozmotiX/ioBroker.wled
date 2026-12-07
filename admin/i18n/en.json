@@ -1,0 +1,17 @@
+{
+    "Auto discovery help": "Off: only known devices and devices added by IP. Searching in the \"Config manager\" tab (\"Devices\" in older Admin versions) still works.",
+    "Bundle delay help": "Changes to the same device within this time are sent as one command. 0 = never bundle.",
+    "Commands": "Commands",
+    "Connection": "Connection",
+    "Delay to bundle commands per device": "Delay to bundle commands per device",
+    "Devices": "Devices",
+    "Discovery": "Discovery",
+    "Enable exponential backoff": "Enable exponential backoff",
+    "Exponential backoff help": "Wait a little longer after each failed reconnect.",
+    "Max retry attempts": "Max retry attempts",
+    "Max retry attempts help": "Connection attempts per outage. After that the adapter tries once an hour. 0 = retry indefinitely.",
+    "Polling interval": "Polling interval",
+    "Polling interval help": "How often devices without WebSocket are polled. Devices with WebSocket get a ping at the same interval and count as offline without an answer. Also the wait before a new connection attempt.",
+    "Search devices automatically via Bonjour/mDNS": "Search devices automatically via Bonjour/mDNS",
+    "Settings": "Settings"
+}

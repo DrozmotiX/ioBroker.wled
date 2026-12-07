@@ -6,7 +6,7 @@ const root = path.join(__dirname, '../..');
 const config = require('../../admin/jsonConfig.json');
 const ioPackage = require('../../io-package.json');
 
-const translations = lang => require(`../../admin/i18n/${lang}/translations.json`);
+const translations = lang => require(`../../admin/i18n/${lang}.json`);
 const customTexts = lang => require(`../../src-admin/src/i18n/${lang}.json`);
 
 /** All entries of the settings page, also inside panels */
@@ -84,7 +84,7 @@ describe('Settings page (#266)', () => {
 
     it('has every label of the settings page in all languages', () => {
         const keys = Object.keys(translations('en')).sort();
-        for (const lang of fs.readdirSync(path.join(root, 'admin/i18n'))) {
+        for (const lang of fs.readdirSync(path.join(root, 'admin/i18n')).map(f => path.basename(f, '.json'))) {
             expect(Object.keys(translations(lang)).sort(), lang).to.deep.equal(keys);
         }
     });
@@ -106,7 +106,7 @@ describe('Settings page (#266)', () => {
     });
 
     it('ships the texts of the device component for all languages', () => {
-        for (const lang of fs.readdirSync(path.join(root, 'admin/i18n'))) {
+        for (const lang of fs.readdirSync(path.join(root, 'admin/i18n')).map(f => path.basename(f, '.json'))) {
             expect(fs.existsSync(path.join(root, `admin/custom/i18n/${lang}.json`)), lang).to.equal(true);
         }
     });

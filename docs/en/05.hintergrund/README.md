@@ -12,5 +12,6 @@ A short explanation of how the adapter talks to your devices.
 
 - [Are states only written when they change?](02.werte-und-integrationen.md#states-only-written-they-change)
 - [Do I need the MQTT adapter for WLED presets?](02.werte-und-integrationen.md#need-mqtt-adapter-wled-presets)
+- [How do I get usermod values, buttons, contacts or GPIO pins as states?](02.werte-und-integrationen.md#usermod-buttons-gpio-states)
 
 [Back to overview](../README.md)

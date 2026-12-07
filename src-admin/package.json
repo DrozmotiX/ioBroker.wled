@@ -17,7 +17,7 @@
         "@module-federation/runtime": "2.9.2",
         "@module-federation/vite": "1.24.0",
         "@mui/icons-material": "^9.4.0",
-        "@mui/material": "^9.4.0",
+        "@mui/material": "^9.6.0",
         "@originjs/vite-plugin-federation": "^1.4.1",
         "@types/react": "^19.3.0",
         "@types/react-dom": "^19.3.0",

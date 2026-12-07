@@ -1227,6 +1227,7 @@ class Wled extends utils.Adapter {
             this.log.info(`${this.devices[deviceIP].name} connected`);
             this.devices[deviceIP].wsConnected = true;
             this.devices[deviceIP].wsSupported = true;
+            this.devices[deviceIP].wsErrorWarned = false;
             this.devices[deviceIP].wsPingSupported = false;
             // Request pong to handle watchdog
             ws[deviceIP].send('ping');
@@ -1295,9 +1296,28 @@ class Wled extends utils.Adapter {
                 );
                 this.devices[deviceIP].wsSupported = false;
             } else {
-                this.log.error(`Websocket connection error : ${error}`);
+                this.logWebsocketError(deviceIP, error);
             }
         });
+    }
+
+    /**
+     * Log a websocket error once per outage as warning, further errors of the same outage as debug (#981).
+     * A device that is switched off causes such an error on every connection attempt.
+     *
+     * @param {string} deviceIP IP-Address of device
+     * @param {Error} error websocket error
+     */
+    logWebsocketError(deviceIP, error) {
+        const device = this.devices[deviceIP];
+        if (device && device.wsErrorWarned) {
+            this.log.debug(`Websocket connection error ${deviceIP} : ${error}`);
+            return;
+        }
+        if (device) {
+            device.wsErrorWarned = true;
+        }
+        this.log.warn(`Websocket connection error ${deviceIP} : ${error}`);
     }
 
     /**

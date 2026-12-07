@@ -52,7 +52,7 @@ This adapter provides integration for WLED devices - ESP8266/ESP32-based LED con
 - `bonjour` (^3.5.0): mDNS/Bonjour service discovery for automatic device detection
 - `axios` (^1.12.0): HTTP client for REST API communication with WLED devices
 - `ws` (^8.7.0): WebSocket client for real-time device state updates
-- `hex-rgb` (^4.3.0) & `rgb-hex` (^3.0.0): Color format conversion utilities for LED color handling
+- `lib/color.js`: Colour conversion between HEX and RGB (replaces `hex-rgb` and `rgb-hex`, whose current versions are ESM only)
 
 **Version Notes:**
 - `bonjour`: v3.x provides stable mDNS discovery; no known breaking changes anticipated
@@ -421,7 +421,7 @@ try {
 - `axios` (^1.12.0): Currently used for WLED REST API communication - maintain for stability
 - `ws` (^8.7.0): Provides WebSocket connections for real-time device state updates
 - `bonjour` (^3.5.0): Handles mDNS service discovery for automatic device detection
-- `hex-rgb` (^4.3.0) and `rgb-hex` (^3.0.0): For color format conversions between hex and RGB values
+- `lib/color.js` (`rgbHex`, `hexRgb`): For colour format conversions between hex and RGB values
 
 **Migration Considerations:**
 - When refactoring HTTP communication, consider migrating from `axios` to native `fetch` API for new features

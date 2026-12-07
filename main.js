@@ -10,8 +10,7 @@ const utils = require('@iobroker/adapter-core');
 const dmWled = require('./lib/devicemgmt.js');
 
 // Load your modules here, e.g.:
-const rgbHex = require('rgb-hex'); // Lib to translate rgb to hex
-const hexRgb = require('hex-rgb'); // Lib to translate hex to rgb
+const { rgbHex, hexRgb } = require('./lib/color'); // translate between rgb and hex
 const WebSocket = require('ws'); // Lib to handle Websocket
 const { default: axios } = require('axios'); // Lib to handle http requests
 const bonjour = require('bonjour')(); // load Bonjour library

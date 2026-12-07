@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="360" viewBox="0 0 760 360" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14">
+  <title>Setting single LEDs with the i field</title>
+  <rect width="760" height="360" fill="#ffffff"/>
+
+  <text x="380" y="28" text-anchor="middle" font-size="17" font-weight="bold" fill="#212121">Setting single LEDs with the field "i"</text>
+
+  <!-- Zeile 1 -->
+  <text x="30" y="66" fill="#212121" font-family="Consolas, Menlo, monospace" font-size="13">"i":["FF0000","00FF00","0000FF"]</text>
+  <text x="30" y="84" fill="#424242" font-size="12">Colors in order from LED 0</text>
+  <g transform="translate(348,52)">
+    <rect x="0" y="0" width="28" height="28" rx="4" fill="#e53935" stroke="#37474f"/>
+    <rect x="34" y="0" width="28" height="28" rx="4" fill="#43a047" stroke="#37474f"/>
+    <rect x="68" y="0" width="28" height="28" rx="4" fill="#1e88e5" stroke="#37474f"/>
+    <rect x="102" y="0" width="28" height="28" rx="4" fill="#263238" stroke="#37474f"/>
+    <rect x="136" y="0" width="28" height="28" rx="4" fill="#263238" stroke="#37474f"/>
+    <rect x="170" y="0" width="28" height="28" rx="4" fill="#263238" stroke="#37474f"/>
+    <rect x="204" y="0" width="28" height="28" rx="4" fill="#263238" stroke="#37474f"/>
+    <rect x="238" y="0" width="28" height="28" rx="4" fill="#263238" stroke="#37474f"/>
+    <rect x="272" y="0" width="28" height="28" rx="4" fill="#263238" stroke="#37474f"/>
+    <rect x="306" y="0" width="28" height="28" rx="4" fill="#263238" stroke="#37474f"/>
+    <rect x="340" y="0" width="28" height="28" rx="4" fill="#263238" stroke="#37474f"/>
+    <rect x="374" y="0" width="28" height="28" rx="4" fill="#263238" stroke="#37474f"/>
+  </g>
+
+  <!-- Zeile 2 -->
+  <text x="30" y="146" fill="#212121" font-family="Consolas, Menlo, monospace" font-size="13">"i":[0,"FF0000",2,"00FF00",4,"0000FF"]</text>
+  <text x="30" y="164" fill="#424242" font-size="12">Number of the LED, then its color</text>
+  <g transform="translate(348,132)">
+    <rect x="0" y="0" width="28" height="28" rx="4" fill="#e53935" stroke="#37474f"/>
+    <rect x="34" y="0" width="28" height="28" rx="4" fill="#263238" stroke="#37474f"/>
+    <rect x="68" y="0" width="28" height="28" rx="4" fill="#43a047" stroke="#37474f"/>
+    <rect x="102" y="0" width="28" height="28" rx="4" fill="#263238" stroke="#37474f"/>
+    <rect x="136" y="0" width="28" height="28" rx="4" fill="#1e88e5" stroke="#37474f"/>
+    <rect x="170" y="0" width="28" height="28" rx="4" fill="#263238" stroke="#37474f"/>
+    <rect x="204" y="0" width="28" height="28" rx="4" fill="#263238" stroke="#37474f"/>
+    <rect x="238" y="0" width="28" height="28" rx="4" fill="#263238" stroke="#37474f"/>
+    <rect x="272" y="0" width="28" height="28" rx="4" fill="#263238" stroke="#37474f"/>
+    <rect x="306" y="0" width="28" height="28" rx="4" fill="#263238" stroke="#37474f"/>
+    <rect x="340" y="0" width="28" height="28" rx="4" fill="#263238" stroke="#37474f"/>
+    <rect x="374" y="0" width="28" height="28" rx="4" fill="#263238" stroke="#37474f"/>
+  </g>
+
+  <!-- Zeile 3 -->
+  <text x="30" y="226" fill="#212121" font-family="Consolas, Menlo, monospace" font-size="13">"i":[0,4,"FF0000",6,10,"0000FF"]</text>
+  <text x="30" y="244" fill="#424242" font-size="12">Range: from LED, up to before LED, color</text>
+  <g transform="translate(348,212)">
+    <rect x="0" y="0" width="28" height="28" rx="4" fill="#e53935" stroke="#37474f"/>
+    <rect x="34" y="0" width="28" height="28" rx="4" fill="#e53935" stroke="#37474f"/>
+    <rect x="68" y="0" width="28" height="28" rx="4" fill="#e53935" stroke="#37474f"/>
+    <rect x="102" y="0" width="28" height="28" rx="4" fill="#e53935" stroke="#37474f"/>
+    <rect x="136" y="0" width="28" height="28" rx="4" fill="#263238" stroke="#37474f"/>
+    <rect x="170" y="0" width="28" height="28" rx="4" fill="#263238" stroke="#37474f"/>
+    <rect x="204" y="0" width="28" height="28" rx="4" fill="#1e88e5" stroke="#37474f"/>
+    <rect x="238" y="0" width="28" height="28" rx="4" fill="#1e88e5" stroke="#37474f"/>
+    <rect x="272" y="0" width="28" height="28" rx="4" fill="#1e88e5" stroke="#37474f"/>
+    <rect x="306" y="0" width="28" height="28" rx="4" fill="#1e88e5" stroke="#37474f"/>
+    <rect x="340" y="0" width="28" height="28" rx="4" fill="#263238" stroke="#37474f"/>
+    <rect x="374" y="0" width="28" height="28" rx="4" fill="#263238" stroke="#37474f"/>
+  </g>
+
+  <!-- Nummern -->
+  <g transform="translate(348,268)" font-size="11" fill="#424242" text-anchor="middle">
+    <text x="14" y="10">0</text><text x="48" y="10">1</text><text x="82" y="10">2</text><text x="116" y="10">3</text>
+    <text x="150" y="10">4</text><text x="184" y="10">5</text><text x="218" y="10">6</text><text x="252" y="10">7</text>
+    <text x="286" y="10">8</text><text x="320" y="10">9</text><text x="354" y="10">10</text><text x="388" y="10">11</text>
+  </g>
+  <text x="348" y="296" fill="#424242" font-size="12">Number of the LED in the segment</text>
+
+  <text x="30" y="324" fill="#212121">With the first command all other LEDs of the segment go black.</text>
+  <text x="30" y="344" fill="#212121">The numbers count from the start of the segment.</text>
+</svg>

@@ -1,0 +1,17 @@
+{
+    "Auto discovery help": "Aus: nur bekannte und per IP hinzugefügte Geräte. Die Suche im Tab „Konfig-Manager“ (in älteren Admin-Versionen „Geräte“) funktioniert weiterhin.",
+    "Bundle delay help": "Änderungen am selben Gerät innerhalb dieser Zeit gehen als ein Befehl raus. 0 = nie bündeln.",
+    "Commands": "Befehle",
+    "Connection": "Verbindung",
+    "Delay to bundle commands per device": "Wartezeit zum Bündeln von Befehlen je Gerät",
+    "Devices": "Geräte",
+    "Discovery": "Erkennung",
+    "Enable exponential backoff": "Wartezeit nach jedem Fehlversuch verlängern (exponentielles Backoff)",
+    "Exponential backoff help": "Nach jedem fehlgeschlagenen Verbindungsversuch etwas länger warten.",
+    "Max retry attempts": "Maximale Wiederholungsversuche",
+    "Max retry attempts help": "Verbindungsversuche je Ausfall. Danach versucht es der Adapter einmal pro Stunde. 0 = unbegrenzt wiederholen.",
+    "Polling interval": "Abfrage-Intervall",
+    "Polling interval help": "Wie oft Geräte ohne WebSocket abgefragt werden. Geräte mit WebSocket bekommen im selben Takt einen Ping und gelten ohne Antwort als offline. Bestimmt auch die Wartezeit vor einem neuen Verbindungsversuch.",
+    "Search devices automatically via Bonjour/mDNS": "Geräte automatisch per Bonjour/mDNS suchen",
+    "Settings": "Einstellungen"
+}

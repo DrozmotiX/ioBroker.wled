@@ -3,15 +3,15 @@
     "Settings": "Settings",
     "Connection": "Connection",
     "Polling interval": "Polling interval",
-    "Polling interval help": "How often devices without WebSocket are polled. Devices with WebSocket get a ping at the same interval and count as offline without an answer. Also the wait before a new connection attempt.",
+    "Polling interval help": "Fréquence d'interrogation des appareils sans WebSocket. Les appareils avec WebSocket reçoivent un ping au même intervalle et sont considérés hors ligne sans réponse. C'est aussi l'attente avant une nouvelle tentative de connexion.",
     "Max retry attempts": "Tentatives de relance maximales",
     "Max retry attempts help": "Tentatives de connexion par interruption. Ensuite, une tentative par heure. 0 = réessayer sans limite.",
     "Enable exponential backoff": "Activer le backoff exponentiel",
-    "Exponential backoff help": "Wait a little longer after each failed reconnect.",
+    "Exponential backoff help": "Attendre un peu plus longtemps après chaque reconnexion échouée.",
     "Discovery": "Discovery",
     "Search devices automatically via Bonjour/mDNS": "Search devices automatically via Bonjour/mDNS",
-    "Auto discovery help": "Off: only known devices and devices added by IP. Searching in the \"Config manager\" tab (\"Devices\" in older Admin versions) still works.",
+    "Auto discovery help": "Désactivé : uniquement les appareils connus et ceux ajoutés par IP. La recherche dans l'onglet « Config manager » (« Appareils » dans les anciennes versions d'Admin) fonctionne toujours.",
     "Commands": "Commands",
-    "Delay to bundle commands per device": "Delay to bundle commands per device",
-    "Bundle delay help": "Changes to the same device within this time are sent as one command. 0 = never bundle."
+    "Delay to bundle commands per device": "Délai pour regrouper les commandes par appareil",
+    "Bundle delay help": "Les modifications du même appareil pendant ce délai sont envoyées en une seule commande. 0 = ne jamais regrouper."
 }

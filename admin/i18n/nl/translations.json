@@ -3,15 +3,15 @@
     "Settings": "Settings",
     "Connection": "Connection",
     "Polling interval": "Polling interval",
-    "Polling interval help": "How often devices without WebSocket are polled. Devices with WebSocket get a ping at the same interval and count as offline without an answer. Also the wait before a new connection attempt.",
+    "Polling interval help": "Hoe vaak apparaten zonder WebSocket worden opgevraagd. Apparaten met WebSocket krijgen in hetzelfde interval een ping en gelden zonder antwoord als offline. Ook de wachttijd vóór een nieuwe verbindingspoging.",
     "Max retry attempts": "Maximale herhalingspogingen",
     "Max retry attempts help": "Verbindingspogingen per storing. Daarna wordt eenmaal per uur geprobeerd. 0 = onbeperkt opnieuw proberen.",
     "Enable exponential backoff": "Exponentiële backoff inschakelen",
-    "Exponential backoff help": "Wait a little longer after each failed reconnect.",
+    "Exponential backoff help": "Na elke mislukte herverbinding iets langer wachten.",
     "Discovery": "Discovery",
     "Search devices automatically via Bonjour/mDNS": "Search devices automatically via Bonjour/mDNS",
-    "Auto discovery help": "Off: only known devices and devices added by IP. Searching in the \"Config manager\" tab (\"Devices\" in older Admin versions) still works.",
+    "Auto discovery help": "Uit: alleen bekende apparaten en apparaten die via IP zijn toegevoegd. Zoeken op het tabblad \"Config manager\" (\"Apparaten\" in oudere Admin-versies) werkt nog steeds.",
     "Commands": "Commands",
-    "Delay to bundle commands per device": "Delay to bundle commands per device",
-    "Bundle delay help": "Changes to the same device within this time are sent as one command. 0 = never bundle."
+    "Delay to bundle commands per device": "Wachttijd om opdrachten per apparaat te bundelen",
+    "Bundle delay help": "Wijzigingen aan hetzelfde apparaat binnen deze tijd worden als één opdracht verzonden. 0 = nooit bundelen."
 }

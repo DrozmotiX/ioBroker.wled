@@ -3,15 +3,15 @@
     "Settings": "Settings",
     "Connection": "Connection",
     "Polling interval": "Polling interval",
-    "Polling interval help": "How often devices without WebSocket are polled. Devices with WebSocket get a ping at the same interval and count as offline without an answer. Also the wait before a new connection attempt.",
+    "Polling interval help": "轮询不使用 WebSocket 的设备的频率。使用 WebSocket 的设备以相同间隔收到 ping，无应答时视为离线。也是再次尝试连接前的等待时间。",
     "Max retry attempts": "最大重试次数",
     "Max retry attempts help": "每次故障时的连接尝试次数。之后每小时尝试一次。0 = 无限重试。",
     "Enable exponential backoff": "启用指数退避",
-    "Exponential backoff help": "Wait a little longer after each failed reconnect.",
+    "Exponential backoff help": "每次重连失败后稍微多等一会儿。",
     "Discovery": "Discovery",
     "Search devices automatically via Bonjour/mDNS": "Search devices automatically via Bonjour/mDNS",
-    "Auto discovery help": "Off: only known devices and devices added by IP. Searching in the \"Config manager\" tab (\"Devices\" in older Admin versions) still works.",
+    "Auto discovery help": "关闭：仅已知设备和通过 IP 添加的设备。在“Config manager”选项卡（旧版 Admin 中为“设备”）中搜索仍然可用。",
     "Commands": "Commands",
-    "Delay to bundle commands per device": "Delay to bundle commands per device",
-    "Bundle delay help": "Changes to the same device within this time are sent as one command. 0 = never bundle."
+    "Delay to bundle commands per device": "按设备合并命令的延迟",
+    "Bundle delay help": "在此时间内对同一设备的更改将作为一条命令发送。0 = 从不合并。"
 }

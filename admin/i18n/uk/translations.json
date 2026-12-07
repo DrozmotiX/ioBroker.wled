@@ -3,15 +3,15 @@
     "Settings": "Settings",
     "Connection": "Connection",
     "Polling interval": "Polling interval",
-    "Polling interval help": "How often devices without WebSocket are polled. Devices with WebSocket get a ping at the same interval and count as offline without an answer. Also the wait before a new connection attempt.",
+    "Polling interval help": "Як часто опитуються пристрої без WebSocket. Пристрої з WebSocket отримують пінг з тим самим інтервалом і без відповіді вважаються офлайн. Це також пауза перед новою спробою підключення.",
     "Max retry attempts": "Максимальна кількість спроб повтору",
     "Max retry attempts help": "Кількість спроб підключення під час збою. Потім одна спроба на годину. 0 = повторювати без обмежень.",
     "Enable exponential backoff": "Увімкнути експоненційну затримку",
-    "Exponential backoff help": "Wait a little longer after each failed reconnect.",
+    "Exponential backoff help": "Після кожної невдалої спроби перепідключення чекати трохи довше.",
     "Discovery": "Discovery",
     "Search devices automatically via Bonjour/mDNS": "Search devices automatically via Bonjour/mDNS",
-    "Auto discovery help": "Off: only known devices and devices added by IP. Searching in the \"Config manager\" tab (\"Devices\" in older Admin versions) still works.",
+    "Auto discovery help": "Вимк.: лише відомі пристрої та пристрої, додані за IP. Пошук на вкладці «Config manager» («Пристрої» у старіших версіях Admin) і далі працює.",
     "Commands": "Commands",
-    "Delay to bundle commands per device": "Delay to bundle commands per device",
-    "Bundle delay help": "Changes to the same device within this time are sent as one command. 0 = never bundle."
+    "Delay to bundle commands per device": "Затримка для об’єднання команд на пристрій",
+    "Bundle delay help": "Зміни одного пристрою протягом цього часу надсилаються однією командою. 0 = ніколи не об’єднувати."
 }

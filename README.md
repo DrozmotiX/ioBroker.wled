@@ -152,6 +152,9 @@ When the adapter crashes or another Code error happens, this error message that 
 * (DutchmanNL) **FIXED**: `nl.on` and `seg.<id>.on` have the role `switch`, only the device `on` keeps `switch.light` ([#963](https://github.com/DrozmotiX/ioBroker.wled/issues/963))
 * (DutchmanNL) **FIXED**: Help texts for polling interval, retry attempts and auto discovery in the instance settings ([#964](https://github.com/DrozmotiX/ioBroker.wled/issues/964))
 * (DutchmanNL) **FIXED**: The delete confirmation in the Config manager shows the device name with the MAC ([#965](https://github.com/DrozmotiX/ioBroker.wled/issues/965))
+* (DutchmanNL) **FIXED**: A device that is switched off logs the websocket error only once per outage as a warning instead of an error on every attempt ([#981](https://github.com/DrozmotiX/ioBroker.wled/issues/981))
+* (DutchmanNL) **FIXED**: The effect options `seg.<id>.o1` to `o3` and the nightlight mode `nl.mode` can be written ([#982](https://github.com/DrozmotiX/ioBroker.wled/issues/982))
+* (DutchmanNL) **FIXED**: The UDP sync groups `udpn.sgrp` and `udpn.rgrp` can be written, with WLED 0.15 and newer `rgrp` switches reception ([#983](https://github.com/DrozmotiX/ioBroker.wled/issues/983))
 
 ### 0.10.0 (2026-11-14)
 * (DutchmanNL) **NEW**: Rebuilt instance settings (JSON config): device overview with online status, firmware and link to WLED, add devices by IP or host name with checks, search devices, delete with confirmation, light and dark theme ([#266](https://github.com/DrozmotiX/ioBroker.wled/issues/266))

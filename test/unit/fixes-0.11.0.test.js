@@ -51,4 +51,15 @@ describe('WLED adapter fixes for 0.11.0', () => {
             expect(stateAttr.mode.max).to.equal(3);
         });
     });
+
+    describe('udpn.sgrp and udpn.rgrp are writable (#983)', () => {
+        it('defines send and receive groups as writable numbers from 0 to 255', () => {
+            for (const key of ['sgrp', 'rgrp']) {
+                expect(stateAttr[key].type).to.equal('number');
+                expect(stateAttr[key].write).to.equal(true);
+                expect(stateAttr[key].min).to.equal(0);
+                expect(stateAttr[key].max).to.equal(255);
+            }
+        });
+    });
 });

@@ -5,7 +5,7 @@
     "Polling interval": "Abfrage-Intervall",
     "Polling interval help": "Wie oft Geräte ohne WebSocket abgefragt werden. Geräte mit WebSocket bekommen im selben Takt einen Ping und gelten ohne Antwort als offline. Bestimmt auch die Wartezeit vor einem neuen Verbindungsversuch.",
     "Max retry attempts": "Maximale Wiederholungsversuche",
-    "Max retry attempts help": "Verbindungsversuche je Ausfall. Danach versucht es der Adapter nur noch einmal pro Stunde. Gilt für alle Geräte.",
+    "Max retry attempts help": "Verbindungsversuche je Ausfall. Danach versucht es der Adapter einmal pro Stunde. 0 = unbegrenzt wiederholen.",
     "Enable exponential backoff": "Wartezeit nach jedem Fehlversuch verlängern (exponentielles Backoff)",
     "Exponential backoff help": "Nach jedem fehlgeschlagenen Verbindungsversuch etwas länger warten.",
     "Discovery": "Erkennung",

@@ -67,7 +67,7 @@ describe('Settings page (#266)', () => {
     it('keeps limits that the adapter also enforces (#924)', () => {
         const settings = Object.fromEntries(all);
         expect(settings.Time_Sync.min).to.equal(1);
-        expect(settings.maxRetries.min).to.equal(1);
+        expect(settings.maxRetries.min).to.equal(0);
         expect(settings.bundleDelay.min).to.equal(0);
     });
 

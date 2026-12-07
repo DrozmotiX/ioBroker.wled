@@ -5,7 +5,7 @@
     "Polling interval": "Polling interval",
     "Polling interval help": "How often devices without WebSocket are polled. Devices with WebSocket get a ping at the same interval and count as offline without an answer. Also the wait before a new connection attempt.",
     "Max retry attempts": "Maksymalna liczba prób ponawiania",
-    "Max retry attempts help": "Connection attempts per outage. After that the adapter only tries once an hour. Applies to all devices.",
+    "Max retry attempts help": "Liczba prób połączenia podczas awarii. Następnie jedna próba na godzinę. 0 = ponawianie bez limitu.",
     "Enable exponential backoff": "Włącz wykładniczy backoff",
     "Exponential backoff help": "Wait a little longer after each failed reconnect.",
     "Discovery": "Discovery",

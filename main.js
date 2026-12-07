@@ -67,7 +67,7 @@ class Wled extends utils.Adapter {
      * Is called when databases are connected and adapter received configuration.
      */
     async onReady() {
-        // Guard against invalid settings, 0 or empty values would create timers without delay
+        // Guard against invalid settings that could create timers without delay
         const timeSync = Number(this.config.Time_Sync);
         if (!Number.isFinite(timeSync) || timeSync < 1) {
             this.log.warn(`Invalid polling interval "${this.config.Time_Sync}", using 30 seconds`);
@@ -76,13 +76,17 @@ class Wled extends utils.Adapter {
             this.config.Time_Sync = timeSync;
         }
         const maxRetries = Number(this.config.maxRetries);
-        if (!Number.isInteger(maxRetries) || maxRetries < 1) {
+        if (
+            this.config.maxRetries == null ||
+            String(this.config.maxRetries).trim() === '' ||
+            !Number.isInteger(maxRetries) ||
+            maxRetries < 0
+        ) {
             this.log.warn(`Invalid number of retry attempts "${this.config.maxRetries}", using 5`);
             this.config.maxRetries = 5;
         } else {
             this.config.maxRetries = maxRetries;
         }
-
         await this.resetOnlineStates();
 
         // Read already known devices
@@ -2192,7 +2196,7 @@ class Wled extends utils.Adapter {
         device.lastOnDemandReconnect = now;
         device.reconnectPromise = (async () => {
             try {
-                this.log.debug(`Command for offline device ${deviceIP}, trying to reconnect now`);
+                this.log.debug(`Trying to reconnect offline device ${deviceIP} now`);
                 deviceRetryCount[deviceIP] = 0;
                 deviceRetryDelay[deviceIP] = this.config.Time_Sync * 1000;
                 await this.watchDog(deviceIP);
@@ -2213,6 +2217,27 @@ class Wled extends utils.Adapter {
      * @param {string} deviceIP IP-Address of device
      */
     async watchDog(deviceIP) {
+        const device = this.devices[deviceIP];
+        if (this.config.maxRetries !== 0 || !device) {
+            return this.runWatchDog(deviceIP);
+        }
+        if (device.watchdogPromise) {
+            return device.watchdogPromise;
+        }
+        device.watchdogPromise = this.runWatchDog(deviceIP);
+        try {
+            await device.watchdogPromise;
+        } finally {
+            device.watchdogPromise = null;
+        }
+    }
+
+    /**
+     * Run one watchdog check and schedule the next one.
+     *
+     * @param {string} deviceIP IP-Address of device
+     */
+    async runWatchDog(deviceIP) {
         // Check if device is in list of devices
         if (!this.devices[deviceIP]) {
             return;
@@ -2227,7 +2252,7 @@ class Wled extends utils.Adapter {
 
         // Check if device has exceeded maximum retry attempts
         const maxRetries = this.config.maxRetries ?? 5;
-        if (deviceRetryCount[deviceIP] >= maxRetries) {
+        if (maxRetries > 0 && deviceRetryCount[deviceIP] >= maxRetries) {
             // Device has failed too many times, schedule a much longer retry interval
             if (watchdogTimer[deviceIP]) {
                 this.clearTimeout(watchdogTimer[deviceIP]);
@@ -2330,15 +2355,16 @@ class Wled extends utils.Adapter {
 
                 // Calculate exponential backoff delay if enabled
                 if (this.config.retryBackoff ?? true) {
-                    // Exponential backoff: base delay * 2^(retry-1), max 10 minutes
+                    // Exponential backoff, limited separately for unlimited retries
                     const baseDelay = this.config.Time_Sync * 1000;
                     const backoffMultiplier = Math.pow(2, deviceRetryCount[deviceIP] - 1);
-                    deviceRetryDelay[deviceIP] = Math.min(baseDelay * backoffMultiplier, 600 * 1000);
+                    const maxDelay = maxRetries === 0 ? 3600 * 1000 : 600 * 1000;
+                    deviceRetryDelay[deviceIP] = Math.min(baseDelay * backoffMultiplier, maxDelay);
                 }
 
                 // Log retry information, the warning about the outage itself is logged once in getDeviceJSON
                 this.log.debug(
-                    `Device ${deviceIP} unavailable (attempt ${deviceRetryCount[deviceIP]}/${maxRetries}), will retry in ${Math.round(deviceRetryDelay[deviceIP] / 1000)} seconds`,
+                    `Device ${deviceIP} unavailable (attempt ${deviceRetryCount[deviceIP]}${maxRetries ? `/${maxRetries}` : ''}), will retry in ${Math.round(deviceRetryDelay[deviceIP] / 1000)} seconds`,
                 );
             }
         } catch (error) {
@@ -2583,6 +2609,9 @@ class Wled extends utils.Adapter {
                 } else {
                     // Update ip information in case of change
                     this.devices[ip].ip = ip;
+                    if (this.config.maxRetries === 0 && !this.devices[ip].connected) {
+                        this.reconnectOnDemand(ip);
+                    }
                 }
                 this.log.debug(`Devices array from bonjour scan : ${JSON.stringify(this.devices)}`);
             });

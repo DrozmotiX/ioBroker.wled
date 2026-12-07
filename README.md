@@ -155,6 +155,9 @@ When the adapter crashes or another Code error happens, this error message that 
 * (DutchmanNL) **FIXED**: A device that is switched off logs the websocket error only once per outage as a warning instead of an error on every attempt ([#981](https://github.com/DrozmotiX/ioBroker.wled/issues/981))
 * (DutchmanNL) **FIXED**: The effect options `seg.<id>.o1` to `o3` and the nightlight mode `nl.mode` can be written ([#982](https://github.com/DrozmotiX/ioBroker.wled/issues/982))
 * (DutchmanNL) **FIXED**: The UDP sync groups `udpn.sgrp` and `udpn.rgrp` can be written, with WLED 0.15 and newer `rgrp` switches reception ([#983](https://github.com/DrozmotiX/ioBroker.wled/issues/983))
+* (arteck) **NEW**: "Max retry attempts" = 0 keeps retrying an offline device without limit (backoff up to one hour) and reconnects it at once when Bonjour finds it again ([#968](https://github.com/DrozmotiX/ioBroker.wled/pull/968))
+* (DutchmanNL) **FIXED**: Device overview and all help texts of the settings page translated into all 11 languages ([#949](https://github.com/DrozmotiX/ioBroker.wled/issues/949))
+* (DutchmanNL) **UPDATE**: Dependencies updated, Dependabot also covers src-admin, admin/i18n in short format ([#949](https://github.com/DrozmotiX/ioBroker.wled/issues/949))
 
 ### 0.10.0 (2026-11-14)
 * (DutchmanNL) **NEW**: Rebuilt instance settings (JSON config): device overview with online status, firmware and link to WLED, add devices by IP or host name with checks, search devices, delete with confirmation, light and dark theme ([#266](https://github.com/DrozmotiX/ioBroker.wled/issues/266))

@@ -1,6 +1,7 @@
 const { expect } = require('chai');
 
 const { createAdapter, IP } = require('./helpers.js');
+const stateAttr = require('../../lib/stateAttr.js');
 
 describe('WLED adapter fixes for 0.11.0', () => {
     describe('websocket errors of a switched-off device are a warning once (#981)', () => {
@@ -32,6 +33,22 @@ describe('WLED adapter fixes for 0.11.0', () => {
         it('warns for a device the adapter does not know', () => {
             adapter.logWebsocketError('192.0.2.99', new Error('x'));
             expect(adapter.logs.warn).to.have.length(1);
+        });
+    });
+
+    describe('effect options o1 to o3 and the nightlight mode are writable (#982)', () => {
+        it('defines o1 to o3 as writable switches', () => {
+            for (const key of ['o1', 'o2', 'o3']) {
+                expect(stateAttr[key].type).to.equal('boolean');
+                expect(stateAttr[key].write).to.equal(true);
+            }
+        });
+
+        it('defines nl.mode as writable number from 0 to 3', () => {
+            expect(stateAttr.mode.type).to.equal('number');
+            expect(stateAttr.mode.write).to.equal(true);
+            expect(stateAttr.mode.min).to.equal(0);
+            expect(stateAttr.mode.max).to.equal(3);
         });
     });
 });

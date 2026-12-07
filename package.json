@@ -36,7 +36,7 @@
     "axios": "^1.22.0",
     "bonjour": "^3.5.0",
     "hex-rgb": "^4.3.0",
-    "rgb-hex": "^3.0.0",
+    "rgb-hex": "^4.1.0",
     "ws": "^8.23.1"
   },
   "devDependencies": {

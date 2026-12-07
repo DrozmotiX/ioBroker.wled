@@ -1,0 +1,17 @@
+{
+    "Auto discovery help": "Wyłączone: tylko znane urządzenia i urządzenia dodane przez IP. Wyszukiwanie w zakładce „Config manager” („Urządzenia” w starszych wersjach Admin) nadal działa.",
+    "Bundle delay help": "Zmiany tego samego urządzenia w tym czasie są wysyłane jako jedno polecenie. 0 = nigdy nie łączyć.",
+    "Commands": "Commands",
+    "Connection": "Connection",
+    "Delay to bundle commands per device": "Opóźnienie łączenia poleceń dla urządzenia",
+    "Devices": "Devices",
+    "Discovery": "Discovery",
+    "Enable exponential backoff": "Włącz wykładniczy backoff",
+    "Exponential backoff help": "Po każdym nieudanym ponownym połączeniu czekać trochę dłużej.",
+    "Max retry attempts": "Maksymalna liczba prób ponawiania",
+    "Max retry attempts help": "Liczba prób połączenia podczas awarii. Następnie jedna próba na godzinę. 0 = ponawianie bez limitu.",
+    "Polling interval": "Polling interval",
+    "Polling interval help": "Jak często odpytywane są urządzenia bez WebSocket. Urządzenia z WebSocket dostają ping w tym samym odstępie i bez odpowiedzi są uznawane za offline. To także czas oczekiwania przed kolejną próbą połączenia.",
+    "Search devices automatically via Bonjour/mDNS": "Search devices automatically via Bonjour/mDNS",
+    "Settings": "Settings"
+}

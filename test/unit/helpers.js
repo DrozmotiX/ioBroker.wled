@@ -4,7 +4,7 @@ const path = require('node:path');
  * Load main.js with stubbed ioBroker core, device management and Bonjour,
  * so the adapter methods can be tested without a running ioBroker instance.
  */
-function loadAdapter() {
+function loadAdapter(browser) {
     const stub = (request, exports) => {
         const file = require.resolve(request, { paths: [path.join(__dirname, '../..')] });
         require.cache[file] = { id: file, filename: file, loaded: true, exports };
@@ -21,7 +21,7 @@ function loadAdapter() {
 
     stub('@iobroker/adapter-core', { Adapter: FakeAdapter });
     stub('./lib/devicemgmt.js', class {});
-    stub('bonjour', () => ({}));
+    stub('bonjour', () => (browser ? { find: () => browser } : {}));
 
     const mainFile = require.resolve('../../main.js');
     delete require.cache[mainFile];
@@ -31,8 +31,8 @@ function loadAdapter() {
 /**
  * Create an adapter instance that records log messages, object calls and responses
  */
-function createAdapter() {
-    const adapter = loadAdapter()({});
+function createAdapter(browser) {
+    const adapter = loadAdapter(browser)({});
     adapter.logs = { debug: [], info: [], warn: [], error: [] };
     adapter.log = {
         debug: msg => adapter.logs.debug.push(msg),

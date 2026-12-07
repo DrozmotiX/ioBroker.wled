@@ -1,0 +1,17 @@
+{
+    "Auto discovery help": "Desactivado: solo dispositivos conocidos y dispositivos añadidos por IP. La búsqueda en la pestaña \"Config manager\" (\"Dispositivos\" en versiones antiguas de Admin) sigue funcionando.",
+    "Bundle delay help": "Los cambios en el mismo dispositivo dentro de este tiempo se envían como un solo comando. 0 = no agrupar nunca.",
+    "Commands": "Commands",
+    "Connection": "Connection",
+    "Delay to bundle commands per device": "Retardo para agrupar comandos por dispositivo",
+    "Devices": "Devices",
+    "Discovery": "Discovery",
+    "Enable exponential backoff": "Habilitar retroceso exponencial",
+    "Exponential backoff help": "Esperar un poco más después de cada reconexión fallida.",
+    "Max retry attempts": "Intentos máximos de reintentos",
+    "Max retry attempts help": "Intentos de conexión por interrupción. Después se intenta una vez por hora. 0 = reintentar sin límite.",
+    "Polling interval": "Polling interval",
+    "Polling interval help": "Con qué frecuencia se consultan los dispositivos sin WebSocket. Los dispositivos con WebSocket reciben un ping en el mismo intervalo y se consideran desconectados si no responden. También es la espera antes de un nuevo intento de conexión.",
+    "Search devices automatically via Bonjour/mDNS": "Search devices automatically via Bonjour/mDNS",
+    "Settings": "Settings"
+}

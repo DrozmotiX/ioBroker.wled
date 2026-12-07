@@ -1,5 +1,5 @@
 const { expect } = require('chai');
-const rgbHex = require('rgb-hex');
+const { rgbHex } = require('../../lib/color');
 
 const { createAdapter, MAC, IP } = require('./helpers.js');
 

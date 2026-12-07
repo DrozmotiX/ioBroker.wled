@@ -1,4 +1,9 @@
 # Older changes
+## 0.8.0 (2026-02-15)
+* (ticaki) allow sending of raw json from state
+* (DutchmanNL) **FIXED**: Implement proper Bonjour browser cleanup in onUnload() to prevent resource leaks
+* (DutchmanNL) **CI/CD**: Migrated deployment workflow to NPM Trusted Publishing (OIDC) for enhanced security
+
 ## 0.7.3 (2024-10-26)
 * (HaggardFFM) allow write on segments, solves #688 #706
 * (DutchmanNL) Fixed error when a device is not available Solves #698

@@ -32,3 +32,11 @@ updates:
                 - 'version-update:semver-major'
       cooldown:
           default-days: 7
+      # One pull request per month for all minor and patch updates, majors stay separate
+      groups:
+          npm-minor-patch:
+              patterns:
+                  - '*'
+              update-types:
+                  - 'minor'
+                  - 'patch'

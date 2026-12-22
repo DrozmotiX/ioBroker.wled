@@ -12,6 +12,6 @@
     "Max retry attempts help": "每次故障时的连接尝试次数。之后每小时尝试一次。0 = 无限重试。",
     "Polling interval": "Polling interval",
     "Polling interval help": "轮询不使用 WebSocket 的设备的频率。使用 WebSocket 的设备以相同间隔收到 ping，无应答时视为离线。也是再次尝试连接前的等待时间。",
-    "Search devices automatically via Bonjour/mDNS": "Search devices automatically via Bonjour/mDNS",
+    "Search devices automatically via Bonjour/mDNS": "通过 Bonjour/mDNS 自动搜索设备",
     "Settings": "Settings"
 }

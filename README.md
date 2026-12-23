@@ -142,6 +142,7 @@ When the adapter crashes or another Code error happens, this error message that 
     ### __WORK IN PROGRESS__
 -->
 ### __WORK IN PROGRESS__
+* (DutchmanNL) **FIXED**: Error reports reach the developer again: the Sentry address points to the ioBroker server instead of a server that no longer accepts reports
 * (DutchmanNL) **FIXED**: The label "Search devices automatically via Bonjour/mDNS" in the instance settings is translated into all languages ([#1000](https://github.com/DrozmotiX/ioBroker.wled/issues/1000))
 
 ### 0.12.0 (2026-12-07)

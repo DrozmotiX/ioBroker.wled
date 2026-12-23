@@ -150,7 +150,7 @@
     },
     "plugins": {
       "sentry": {
-        "dsn": "https://4fdfefb6abec406d84e9e1515c331cd8@sentry.drozmotix.eu/3"
+        "dsn": "https://1a70baf733de40ed97d6ca16c39837d1@sentry.iobroker.net/27"
       }
     },
     "supportedMessages": {

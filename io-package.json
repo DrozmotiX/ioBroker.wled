@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "wled",
-    "version": "0.12.0",
+    "version": "0.12.1",
     "news": {
+      "0.12.1": {
+        "en": "**FIXED**: Error reports reach the developer again: the Sentry address points to the ioBroker server instead of a server that no longer accepts reports\n**FIXED**: The label \"Search devices automatically via Bonjour/mDNS\" in the instance settings is translated into all languages ([#1000](https://github.com/DrozmotiX/ioBroker.wled/issues/1000))",
+        "de": "**BEHOBEN**: Fehlerberichte erreichen den Entwickler erneut: Die Sentry-Adresse zeigt auf den ioBroker-Server statt auf den Server\n**REPARIERT**: Das Label „Geräte automatisch über Bonjour/mDNS suchen“ in den Instanzeinstellungen ist in alle Sprachen übersetzt ([#1000] (https://github.com/DrozmotiX/ioBroker.wled/issues/1000))",
+        "ru": "**ИСПРАВЛЕНО**: Отчеты об ошибках снова поступают разработчику: адрес Sentry указывает на сервер IOBroker, а не на сервер, который больше не принимает отчеты\n**ИСПРАВЛЕНО**: надпись «Автоматический поиск устройств через Bonjour/mDNS» в настройках экземпляра переведена на все языки ([#1000] (https://github.com/DrozmotiX/ioBroker.wled/issues/1000))",
+        "pt": "**CORRIGIDO**: O endereço do Sentry aponta para o servidor IOBroker em vez de um servidor que não aceita mais relatórios\n**CORRIGIDO**: O rótulo “Pesquisar dispositivos automaticamente via Bonjour/MDNS” é traduzido em todos os idiomas ([#1000] (https://github.com/DrozmotiX/ioBroker.wled/issues/1000))",
+        "nl": "**FIXED**: Foutrapporten komen opnieuw bij de ontwikkelaar terecht: het Sentry-adres verwijst naar de IOBroker-server in plaats van naar een server die geen rapporten meer accepteert\n**FIXED**: Het label „Apparaten automatisch zoeken via Bonjour/mDNS” in de instantie-instellingen is vertaald in alle talen ([#1000] (https://github.com/DrozmotiX/ioBroker.wled/issues/1000))",
+        "fr": "**CORRIGÉ** : Les rapports d'erreur parviennent à nouveau au développeur : l'adresse Sentry pointe vers le serveur IObroker qui n'accepte plus les rapports\n**CORRIGÉ** : Le libellé « Search devices automatically via Bonjour/mDNS » dans les paramètres de l'instance est traduit dans toutes les langues ([#1000] (https://github.com/DrozmotiX/ioBroker.wled/issues/1000))",
+        "it": "**RISOLTO**: Le segnalazioni di errore tornano allo sviluppatore: l'indirizzo Sentry punta al server IOBroker anziché a un server che non accetta più\n**FISSO**: L'etichetta «Ricerca automatica tramite Bonjour/MDNS» nelle impostazioni è tradotta in tutte le lingue ([#1000] (https://github.com/DrozmotiX/ioBroker.wled/issues/1000))",
+        "es": "**CORREGIDO**: Los informes de error vuelven a llegar al desarrollador: la dirección de Sentry apunta al servidor ioBroker y no a un servidor que ya no acepta informes\n**CORREGIDO**: La etiqueta «Buscar dispositivos automáticamente mediante Bonjour/MDNS» en la configuración de la instancia está traducida a todos los idiomas ([#1000] (https://github.com/DrozmotiX/ioBroker.wled/issues/1000))",
+        "pl": "**NAPRAWIONO**: Raporty o błędach ponownie docierają do programisty: adres Sentry wskazuje serwer ioBroker zamiast serwera, który nie akceptuje już raportów\n**NAPRAWIONO**: Etykieta „Wyszukaj urządzenia automatycznie przez Bonjour/MDNS” w ustawieniach instancji jest tłumaczona na wszystkie języki ([#1000] (https://github.com/DrozmotiX/ioBroker.wled/issues/1000))",
+        "uk": "**ВИПРАВЛЕНО**: Звіти про помилки знову потрапляють до розробника: адреса Sentry вказує на сервер IObroker замість сервера, який більше не приймає звіти\n**ВИПРАВЛЕНО**: Мітка «Пошук пристроїв автоматично через Bonjour/mDNS» в налаштуваннях екземпляра перекладається на всі мови ([#1000] (https://github.com/DrozmotiX/ioBroker.wled/issues/1000))",
+        "zh-cn": "**已修复**：错误报告再次发送到开发者手中：Sentry 地址指向 IOBroker 服务器，而不是不再接受报告的服务器\n**已修复**：实例设置中的 “通过 bonjour/mDNS 自动搜索设备” 标签已翻译成所有语言 ([#1000] (https://github.com/DrozmotiX/ioBroker.wled/issues/1000))"
+      },
       "0.12.0": {
         "en": "Fixed data types of _info.time and effect parameters c1–c3, all _info states are read-only\nWritable: effect options o1–o3, nightlight mode, UDP sync groups sgrp/rgrp\naddSegment keeps the white channel, single LED commands are no longer merged\ntt and udpn.nn are sent with the next command\nSegment and nightlight switches have the role switch\nWebsocket error of a switched-off device is logged once as a warning\nDelete dialog shows the device name, help texts in all languages\nMax retry attempts 0 = retry offline devices without limit\nDevice overview and help texts in all languages, dependency updates",
         "de": "Datentypen von _info.time und Effekt-Parametern c1–c3 korrigiert, alle _info-States nur lesbar\nSchreibbar: Effekt-Optionen o1–o3, Nightlight-Modus, UDP-Sync-Gruppen sgrp/rgrp\naddSegment behält den Weißkanal, Befehle für einzelne LEDs werden nicht mehr zusammengefasst\ntt und udpn.nn werden mit dem nächsten Befehl gesendet\nSegment- und Nightlight-Schalter haben die Rolle switch\nWebsocket-Fehler eines ausgeschalteten Geräts nur einmal als Warnung im Log\nLöschdialog zeigt den Gerätenamen, Hilfetexte in allen Sprachen\nMaximale Wiederholungsversuche 0 = Offline-Geräte ohne Grenze weiter versuchen\nGeräteübersicht und Hilfetexte in allen Sprachen, Abhängigkeiten aktualisiert",
@@ -80,19 +93,6 @@
         "pl": "umożliwić wysyłanie surowego jsona ze stanu\n* *FIXED* *: Wdrożenie prawidłowego czyszczenia przeglądarki Bonjour w onUnload (), aby zapobiec wyciekom zasobów \n* *CI / CD* *: Przekierowany do NPM Trusted Publishing (OIDC) w celu zwiększenia bezpieczeństwa ",
         "uk": "можливість відправки сировини з держави\n**FIXED***: Впровадження належного очищення браузера Bonjour на Unload() для запобігання витоків ресурсів\n**CI/CD**: Ми вітаємо роботу з розгортанням на NPM Trusted Publishing (OIDC) для підвищення безпеки",
         "zh-cn": "允许从状态发送原始json\n** FIXED**:在 Unload( ) 中执行适当的 Bonjour 浏览器清理以防止资源泄露\n** CI/CD**:为增强安全而向国家预防机制托管出版部门转移部署工作流程"
-      },
-      "0.7.3": {
-        "en": "allow write on segments, solves #688 #706\nFixed error when a device is not available Solves #698",
-        "de": "Segmente schreiben erlaubenn\nFehlermeldungen reduziert, wenn ein Gerät nicht verfügbar",
-        "ru": "позволяют писать на сегментах, решает #688 #706\nИсправлена ошибка, когда устройство не доступно Solves #698",
-        "pt": "permitir escrever em segmentos, resolve #688 #706\nErro fixo quando um dispositivo não está disponível Solves #698",
-        "nl": "laten schrijven op segmenten, lost #688 #706\nFout vastgesteld wanneer een apparaat niet beschikbaar is Solves #698",
-        "fr": "permettre l'écriture sur les segments, résout #688 #706\nErreur corrigée lorsqu'un périphérique n'est pas disponible Solves #698",
-        "it": "consentire di scrivere su segmenti, risolve #688 #706\nErrore fisso quando un dispositivo non è disponibile Solves #698",
-        "es": "permite escribir en segmentos, resuelve #688 #706\nError fijo cuando un dispositivo no está disponible Solves #698",
-        "pl": "wpisz na segmentach, rozwiązuje # 688 # 706\nNaprawiono błąd, gdy urządzenie nie jest dostępne",
-        "uk": "дозволити написати на сегменти, розчини #688 #706\nВиправлена помилка коли пристрій не доступний Solves #698",
-        "zh-cn": "允许在片段上写入, 解析 #688 #706\n设备不可用时的固定错误"
       }
     },
     "titleLang": {

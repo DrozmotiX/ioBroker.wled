@@ -12,6 +12,6 @@
     "Max retry attempts help": "Tentativas de ligação por falha. Depois, tenta uma vez por hora. 0 = tentar sem limite.",
     "Polling interval": "Polling interval",
     "Polling interval help": "Com que frequência os dispositivos sem WebSocket são consultados. Os dispositivos com WebSocket recebem um ping no mesmo intervalo e ficam offline se não responderem. Também é a espera antes de uma nova tentativa de ligação.",
-    "Search devices automatically via Bonjour/mDNS": "Search devices automatically via Bonjour/mDNS",
+    "Search devices automatically via Bonjour/mDNS": "Procurar dispositivos automaticamente via Bonjour/mDNS",
     "Settings": "Settings"
 }

@@ -12,6 +12,6 @@
     "Max retry attempts help": "Число попыток подключения при сбое. Затем одна попытка в час. 0 = повторять без ограничений.",
     "Polling interval": "Polling interval",
     "Polling interval help": "Как часто опрашиваются устройства без WebSocket. Устройства с WebSocket получают пинг с тем же интервалом и без ответа считаются офлайн. Это также пауза перед новой попыткой подключения.",
-    "Search devices automatically via Bonjour/mDNS": "Search devices automatically via Bonjour/mDNS",
+    "Search devices automatically via Bonjour/mDNS": "Автоматически искать устройства через Bonjour/mDNS",
     "Settings": "Settings"
 }

@@ -12,6 +12,6 @@
     "Max retry attempts help": "Verbindingspogingen per storing. Daarna wordt eenmaal per uur geprobeerd. 0 = onbeperkt opnieuw proberen.",
     "Polling interval": "Polling interval",
     "Polling interval help": "Hoe vaak apparaten zonder WebSocket worden opgevraagd. Apparaten met WebSocket krijgen in hetzelfde interval een ping en gelden zonder antwoord als offline. Ook de wachttijd vóór een nieuwe verbindingspoging.",
-    "Search devices automatically via Bonjour/mDNS": "Search devices automatically via Bonjour/mDNS",
+    "Search devices automatically via Bonjour/mDNS": "Apparaten automatisch zoeken via Bonjour/mDNS",
     "Settings": "Settings"
 }

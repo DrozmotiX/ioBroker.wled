@@ -1403,6 +1403,13 @@ class Wled extends utils.Adapter {
             // Create additional states not included in JSON-API of WLED but available as SET command
             await this.create_state(`${device_id}.tt`, 'tt', '');
             await this.create_state(`${device_id}.psave`, 'psave', '');
+            await this.setObjectNotExistsAsync(`${device_id}.udpn`, {
+                type: 'channel',
+                common: {
+                    name: 'Broadcast (UDP sync)',
+                },
+                native: {},
+            });
             await this.create_state(`${device_id}.udpn.nn`, 'nn', '');
             await this.create_state(`${device_id}.time`, 'time', null);
             await this.create_state(`${device_id}.action`, 'action', '');
@@ -1501,6 +1508,7 @@ class Wled extends utils.Adapter {
                 } else {
                     for (const y in infoStates[i]) {
                         this.log.debug(`State created : ${y} : ${JSON.stringify(infoStates[i][y])}`);
+                        await this.createFolder(`${infoStates.mac}._info.${i}`, i);
                         await this.create_state(
                             `${infoStates.mac}._info.${i}.${y}`,
                             this.infoAttribute(i, y),
@@ -1633,6 +1641,7 @@ class Wled extends utils.Adapter {
                                     );
 
                                     // Write RGB and HEX information to states
+                                    await this.createFolder(`${infoStates.mac}.${i}.${segKey}.${x}`, 'Colors');
                                     await this.create_state(
                                         `${infoStates.mac}.${i}.${segKey}.${x}.0`,
                                         'Primary Color RGB',
@@ -1690,6 +1699,7 @@ class Wled extends utils.Adapter {
                                     deviceStates[i][y],
                                 )}`,
                             );
+                            await this.createFolder(`${infoStates.mac}.${i}`, i);
                             await this.create_state(`${infoStates.mac}.${i}.${y}`, y, deviceStates[i][y]);
                         }
                     }
@@ -1876,12 +1886,14 @@ class Wled extends utils.Adapter {
             return;
         }
 
-        if (device && !device.initialized) {
+        // Usermods can report their first values after the initialisation
+        if (device && (!device.initialized || !this.createdStatesDetails[channel])) {
             await this.extendObjectAsync(channel, {
                 type: 'channel',
                 common: { name: 'Usermods' },
                 native: {},
             });
+            this.createdStatesDetails[channel] = { name: 'Usermods' };
         }
         for (const entry of entries) {
             const stateName = `${channel}.${entry.id}`;
@@ -2161,6 +2173,8 @@ class Wled extends utils.Adapter {
             if (!current.has(segKey)) {
                 this.log.info(`Segment ${segKey} removed on device ${mac}, deleting its states`);
                 await this.localDeleteState(`${mac}.seg.${segKey}`);
+                // The channel last is created again, if the segment comes back
+                delete this.devices[ipAddress].segmentValues?.[segKey];
                 for (const stateName in this.createdStatesDetails) {
                     if (stateName.startsWith(`${mac}.seg.${segKey}.`)) {
                         delete this.createdStatesDetails[stateName];
@@ -2635,6 +2649,26 @@ class Wled extends utils.Adapter {
         }
         const sender = data?.referer?.address;
         return typeof sender === 'string' && ipv4.test(sender) ? sender : null;
+    }
+
+    /**
+     * Create the object above nested states, if it does not exist yet (#1007).
+     * It is a folder and not a channel, because the type detector (iot, Alexa, Google Home) would take
+     * a channel with a switch, e.g. AudioReactive, for a separate device.
+     *
+     * @param {string} id ID of the folder
+     * @param {string} name Name of the folder
+     */
+    async createFolder(id, name) {
+        if (this.createdStatesDetails[id]) {
+            return;
+        }
+        await this.setObjectNotExistsAsync(id, {
+            type: 'folder',
+            common: { name },
+            native: {},
+        });
+        this.createdStatesDetails[id] = { name };
     }
 
     /**

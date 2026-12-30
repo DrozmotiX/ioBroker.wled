@@ -142,7 +142,7 @@ When the adapter crashes or another Code error happens, this error message that 
     ### __WORK IN PROGRESS__
 -->
 ### __WORK IN PROGRESS__
-* (Brainbug01) **FIXED**: The folders above nested states, e.g. `AudioReactive`, `_info.fs` and `seg.0.col`, are created ([#1007](https://github.com/DrozmotiX/ioBroker.wled/issues/1007))
+* (Brainbug01) **FIXED**: The objects above nested states, e.g. `AudioReactive`, `_info.fs` and `seg.0.col`, are created ([#1007](https://github.com/DrozmotiX/ioBroker.wled/issues/1007))
 
 ### 0.12.1 (2026-12-23)
 * (DutchmanNL) **FIXED**: Error reports reach the developer again: the Sentry address points to the ioBroker server instead of a server that no longer accepts reports

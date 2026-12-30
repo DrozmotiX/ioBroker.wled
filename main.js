@@ -1403,6 +1403,13 @@ class Wled extends utils.Adapter {
             // Create additional states not included in JSON-API of WLED but available as SET command
             await this.create_state(`${device_id}.tt`, 'tt', '');
             await this.create_state(`${device_id}.psave`, 'psave', '');
+            await this.setObjectNotExistsAsync(`${device_id}.udpn`, {
+                type: 'channel',
+                common: {
+                    name: 'Broadcast (UDP sync)',
+                },
+                native: {},
+            });
             await this.create_state(`${device_id}.udpn.nn`, 'nn', '');
             await this.create_state(`${device_id}.time`, 'time', null);
             await this.create_state(`${device_id}.action`, 'action', '');
@@ -1879,12 +1886,14 @@ class Wled extends utils.Adapter {
             return;
         }
 
-        if (device && !device.initialized) {
+        // Usermods can report their first values after the initialisation
+        if (device && (!device.initialized || !this.createdStatesDetails[channel])) {
             await this.extendObjectAsync(channel, {
                 type: 'channel',
                 common: { name: 'Usermods' },
                 native: {},
             });
+            this.createdStatesDetails[channel] = { name: 'Usermods' };
         }
         for (const entry of entries) {
             const stateName = `${channel}.${entry.id}`;
@@ -2164,6 +2173,8 @@ class Wled extends utils.Adapter {
             if (!current.has(segKey)) {
                 this.log.info(`Segment ${segKey} removed on device ${mac}, deleting its states`);
                 await this.localDeleteState(`${mac}.seg.${segKey}`);
+                // The channel last is created again, if the segment comes back
+                delete this.devices[ipAddress].segmentValues?.[segKey];
                 for (const stateName in this.createdStatesDetails) {
                     if (stateName.startsWith(`${mac}.seg.${segKey}.`)) {
                         delete this.createdStatesDetails[stateName];

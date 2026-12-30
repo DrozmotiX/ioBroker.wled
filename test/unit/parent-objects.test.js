@@ -135,7 +135,7 @@ describe('Objects above nested states (#1007)', () => {
         expect(missingParents()).to.deep.equal([]);
     });
 
-    it('creates the folder again, if a segment was removed and added again', async () => {
+    it('creates the objects again, if a segment was removed and added again', async () => {
         adapter.delObjectAsync = async id => {
             for (const key of Object.keys(adapter.objects)) {
                 if (key === id || key.startsWith(`${id}.`)) {
@@ -150,9 +150,28 @@ describe('Objects above nested states (#1007)', () => {
         expect(Object.keys(adapter.objects).filter(id => id.startsWith(`${MAC}.seg.1`))).to.deep.equal([]);
 
         const again = deviceData();
-        again.state.seg.push(segment(1));
+        again.state.seg.push({ ...segment(1), fx: 5 });
         await adapter.handleStates(again, IP);
         expect(adapter.objects[`${MAC}.seg.1.col`]?.type).to.equal('folder');
+        expect(adapter.objects[`${MAC}.seg.1.last`]?.type).to.equal('channel');
+        expect(adapter.objects[`${MAC}.seg.1.last.restore`]?.type).to.equal('state');
+        expect(missingParents()).to.deep.equal([]);
+    });
+
+    it('creates the channel of the usermods, if their values are reported later', async () => {
+        const data = deviceData();
+        delete data.info.u;
+        await adapter.handleBasicStates(IP, data);
+        await adapter.handleStates(deviceData(), IP);
+        expect(adapter.objects[`${MAC}._info.u`]?.type).to.equal('channel');
+        expect(missingParents()).to.deep.equal([]);
+    });
+
+    it('creates the channel udpn, if the device does not report it', async () => {
+        const data = deviceData();
+        delete data.state.udpn;
+        await adapter.handleBasicStates(IP, data);
+        expect(adapter.objects[`${MAC}.udpn`]?.type).to.equal('channel');
         expect(missingParents()).to.deep.equal([]);
     });
 

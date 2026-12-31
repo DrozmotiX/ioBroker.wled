@@ -35,7 +35,7 @@
     "@jey-cee/dm-utils": "^0.0.5",
     "axios": "^1.22.0",
     "bonjour": "^3.5.0",
-    "ws": "^8.23.1"
+    "ws": "^8.23.4"
   },
   "devDependencies": {
     "@alcalzone/release-script": "^5.2.1",

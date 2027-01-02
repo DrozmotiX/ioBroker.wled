@@ -108,7 +108,7 @@ describe('Device Manager: delete device (#965)', () => {
         const { dm } = createDeviceManager({ name: 'Kitchen' });
         const context = contextConfirming(false);
         expect(await dm.handleDeleteDevice(ID, context)).to.deep.equal({ refresh: false });
-        expect(context.confirmations[0].de).to.equal(`Möchten Sie das Gerät Kitchen (${MAC}) wirklich löschen?`);
+        expect(context.confirmations[0].de).to.equal(`Gerät Kitchen (${MAC}) wirklich löschen?`);
         expect(context.confirmations[0].en).to.equal(`Do you really want to delete the device Kitchen (${MAC})?`);
     });
 
@@ -118,7 +118,7 @@ describe('Device Manager: delete device (#965)', () => {
         adapter.delDevice = async mac => deleted.push(mac);
         const context = contextConfirming(true);
         expect(await dm.handleDeleteDevice(ID, context)).to.deep.equal({ refresh: true });
-        expect(context.confirmations[0].de).to.equal(`Möchten Sie das Gerät ${MAC} wirklich löschen?`);
+        expect(context.confirmations[0].de).to.equal(`Gerät ${MAC} wirklich löschen?`);
         expect(deleted).to.deep.equal([MAC]);
     });
 });

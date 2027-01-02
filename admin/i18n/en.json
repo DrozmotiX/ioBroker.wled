@@ -1,5 +1,5 @@
 {
-    "Auto discovery help": "Off: only known devices and devices added by IP. Searching in the \"Config manager\" tab (\"Devices\" in older Admin versions) still works.",
+    "Auto discovery help": "Off: only known devices and devices added by IP are used. A search started by hand still works (\"Search devices\" in the \"Devices\" tab).",
     "Bundle delay help": "Changes to the same device within this time are sent as one command. 0 = never bundle.",
     "Commands": "Commands",
     "Connection": "Connection",
@@ -7,7 +7,7 @@
     "Devices": "Devices",
     "Discovery": "Discovery",
     "Enable exponential backoff": "Enable exponential backoff",
-    "Exponential backoff help": "Wait a little longer after each failed reconnect.",
+    "Exponential backoff help": "After each failed connection attempt, the wait time doubles, up to 10 minutes (1 hour if retry attempts are unlimited).",
     "Max retry attempts": "Max retry attempts",
     "Max retry attempts help": "Connection attempts per outage. After that the adapter tries once an hour. 0 = retry indefinitely.",
     "Polling interval": "Polling interval",

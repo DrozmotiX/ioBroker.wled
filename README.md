@@ -21,16 +21,16 @@ A fast and feature-rich implementation of an ESP8266/ESP32 webserver to control 
 
 ## Instructions
 
-The adapter automatically try's to find WLED devices in your network using Bonjour services.  
+The adapter automatically tries to find WLED devices in your network using Bonjour services.  
 Known issues : Networks with VLAN separation mostly don't route broadcast traffic, meaning autodetect will fail.  
 
 Don't worry, in that case you can add the device manually by IP-Address.
 
 1) Ensure your WLED device is running and reachable by network
 2) Install the adapter
-3) Configure the interval for data polling (devices are discovered once at start and with the Discover button in the Device Manager)  
+3) Configure the interval for data polling (devices are discovered at start if "Search devices automatically via Bonjour/mDNS" is on, and with the "Search devices" button in the "Devices" tab of the instance settings)  
 4 - A) Start the adapter, devices should be detected automatically  
-4 - B) If A fails, use the Add-Device button and provide the device IP-Address  
+4 - B) If A fails, use the "Add device" button in the "Devices" tab and enter the IP address or host name of the device  
 5) Adapter will send changes immediately and polls data every x seconds (configurable)
 
 ## Features
@@ -134,13 +134,18 @@ If you like my work, please feel free to provide a personal donation
 ## What is Sentry.io and what is reported to the servers of that company?
 Sentry.io is a service for developers to get an overview about errors from their applications. And exactly this is implemented in this adapter.
 
-When the adapter crashes or another Code error happens, this error message that also appears in the ioBroker log is submitted to Sentry. When you allowed iobroker GmbH to collect diagnostic data then also your installation ID (this is just a unique ID **without** any additional infos about you, email, name or such) is included. This allows Sentry to group errors and show how many unique users are affected by such an error. All of this helps me to provide error free adapters that basically never crashs.  
+When the adapter crashes or another Code error happens, this error message that also appears in the ioBroker log is submitted to Sentry. When you allowed iobroker GmbH to collect diagnostic data then also your installation ID (this is just a unique ID **without** any additional infos about you, email, name or such) is included. This allows Sentry to group errors and show how many unique users are affected by such an error. All of this helps me to provide error free adapters that basically never crash.  
 
 ## Changelog
 <!--
     Placeholder for the next version (at the beginning of the line):
     ### __WORK IN PROGRESS__
 -->
+
+### **WORK IN PROGRESS**
+
+- (@Apollon77) Revised all texts and the translations
+
 ### 0.12.1 (2026-12-23)
 * (DutchmanNL) **FIXED**: Error reports reach the developer again: the Sentry address points to the ioBroker server instead of a server that no longer accepts reports
 * (DutchmanNL) **FIXED**: The label "Search devices automatically via Bonjour/mDNS" in the instance settings is translated into all languages ([#1000](https://github.com/DrozmotiX/ioBroker.wled/issues/1000))
